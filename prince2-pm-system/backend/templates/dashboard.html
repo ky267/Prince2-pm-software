@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRINCE2 PM System</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="app-container">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="logo-section">
+            <h2>👑 PRINCE2</h2>
+            <p>Project Excellence</p>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <div class="nav-title">MAIN</div>
+
+            <a href="#" class="nav-item active">
+                <i class="fas fa-chart-line"></i>
+                Dashboard
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fas fa-folder"></i>
+                Projects
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fas fa-coins"></i>
+                Budget
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fas fa-file-invoice"></i>
+                BOQ
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fas fa-users"></i>
+                Meetings
+            </a>
+
+            <a href="#" class="nav-item">
+                <i class="fab fa-whatsapp"></i>
+                WhatsApp
+            </a>
+
+            <div class="nav-title">SYSTEM</div>
+
+            <a href="#" class="nav-item">
+                <i class="fas fa-cog"></i>
+                Settings
+            </a>
+
+        </nav>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div>
+                <h1>Dashboard</h1>
+                <p>Enterprise Project Management</p>
+            </div>
+
+            <div class="topbar-right">
+
+                <input type="text" placeholder="Search projects..." class="search-box">
+
+                <button class="create-btn" onclick="openProjectModal()">
+                    <i class="fas fa-plus"></i>
+                    Create Project
+                </button>
+
+            </div>
+
+        </header>
+
+        <!-- KPI CARDS -->
+        <section class="kpi-grid">
+
+            <div class="kpi-card">
+                <div>
+                    <h3 id="project-count">0</h3>
+                    <p>Active Projects</p>
+                </div>
+                <i class="fas fa-briefcase"></i>
+            </div>
+
+            <div class="kpi-card">
+                <div>
+                    <h3 id="budget-total">$0</h3>
+                    <p>Total Budget</p>
+                </div>
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+
+            <div class="kpi-card">
+                <div>
+                    <h3 id="meeting-count">0</h3>
+                    <p>Meetings</p>
+                </div>
+                <i class="fas fa-users"></i>
+            </div>
+
+            <div class="kpi-card">
+                <div>
+                    <h3 id="boq-count">0</h3>
+                    <p>BOQ Items</p>
+                </div>
+                <i class="fas fa-file-invoice"></i>
+            </div>
+
+        </section>
+
+        <!-- PROJECT TABLE -->
+        <section class="panel">
+
+            <div class="panel-header">
+                <h2>Projects Overview</h2>
+            </div>
+
+            <table class="project-table">
+
+                <thead>
+                    <tr>
+                        <th>Project</th>
+                        <th>Client</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="projects-table-body">
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+        <!-- LOWER GRID -->
+        <section class="lower-grid">
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Recent Activity</h2>
+                </div>
+
+                <div id="activity-feed" class="activity-feed">
+
+                </div>
+
+            </div>
+
+            <div class="panel">
+
+                <div class="panel-header">
+                    <h2>Quick Actions</h2>
+                </div>
+
+                <div class="quick-actions">
+
+                    <button onclick="openProjectModal()">
+                        <i class="fas fa-plus"></i>
+                        Create Project
+                    </button>
+
+                    <button>
+                        <i class="fas fa-users"></i>
+                        Schedule Meeting
+                    </button>
+
+                    <button>
+                        <i class="fas fa-file-upload"></i>
+                        Upload Document
+                    </button>
+
+                    <button>
+                        <i class="fas fa-chart-bar"></i>
+                        Generate Report
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- PROJECT MODAL -->
+<div class="modal" id="projectModal">
+
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Create Project</h2>
+            <button onclick="closeProjectModal()">×</button>
+        </div>
+
+        <div class="modal-body">
+
+            <input type="text" id="projectName" placeholder="Project Name">
+
+            <input type="text" id="projectClient" placeholder="Client Name">
+
+            <textarea id="projectDescription" placeholder="Project Description"></textarea>
+
+            <button class="submit-btn" onclick="createProject()">
+                Save Project
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>
